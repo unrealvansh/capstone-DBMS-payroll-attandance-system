@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}My Attendance - PayTrack{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>My Attendance</h2>
+</div>
+
+<div class="filter-form">
+    <form method="GET" class="row g-3 align-items-end">
+        <div class="col-auto">
+            <label class="form-label">Month</label>
+            <select name="month" class="form-select">
+                {% for m in range(1, 13) %}
+                <option value="{{ m }}" {{ 'selected' if m == month }}>
+                    {{ ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1] }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-auto">
+            <label class="form-label">Year</label>
+            <input type="number" name="year" class="form-control" value="{{ year }}" min="2020" max="2030">
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-dark">Filter</button>
+        </div>
+    </form>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Check In</th>
+                <th>Check Out</th>
+                <th>Status</th>
+                <th>Late</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in records %}
+            <tr>
+                <td>{{ r.att_date }}</td>
+                <td>{{ r.check_in if r.check_in else '-' }}</td>
+                <td>{{ r.check_out if r.check_out else '-' }}</td>
+                <td>
+                    {% if r.status == 'Present' %}
+                        <span class="badge badge-present">Present</span>
+                    {% elif r.status == 'Absent' %}
+                        <span class="badge badge-absent">Absent</span>
+                    {% else %}
+                        <span class="badge badge-halfday">Half-Day</span>
+                    {% endif %}
+                </td>
+                <td>{% if r.is_late %}<span class="badge badge-late">Late</span>{% else %}-{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% if not records %}
+    <p class="text-center text-muted">No attendance records for this period.</p>
+    {% endif %}
+</div>
+{% endblock %}

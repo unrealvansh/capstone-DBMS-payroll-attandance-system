@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Apply Leave - PayTrack{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Apply for Leave</h2>
+</div>
+
+<div class="card p-4" style="max-width: 500px;">
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Leave Type</label>
+            <select name="leave_type" class="form-select" required>
+                <option value="Sick">Sick Leave</option>
+                <option value="Casual">Casual Leave</option>
+                <option value="Earned">Earned Leave</option>
+            </select>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label">From Date</label>
+                <input type="date" name="start_date" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">To Date</label>
+                <input type="date" name="end_date" class="form-control" required>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-dark">Submit Application</button>
+        <a href="{{ url_for('my_leaves') }}" class="btn btn-outline-secondary ms-2">Back</a>
+    </form>
+</div>
+{% endblock %}

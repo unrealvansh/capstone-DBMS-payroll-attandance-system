@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}Add Employee - PayTrack{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Add New Employee</h2>
+</div>
+
+<div class="card p-4" style="max-width: 650px;">
+    <form method="POST">
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label">First Name</label>
+                <input type="text" name="first_name" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Last Name</label>
+                <input type="text" name="last_name" class="form-control" required>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Phone</label>
+                <input type="text" name="phone" class="form-control">
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Department</label>
+                <select name="dept_id" class="form-select" required>
+                    {% for d in departments %}
+                    <option value="{{ d.dept_id }}">{{ d.dept_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Designation</label>
+                <input type="text" name="designation" class="form-control" required>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label class="form-label">Join Date</label>
+                <input type="date" name="join_date" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Base Salary (₹)</label>
+                <input type="number" name="base_salary" class="form-control" step="0.01" min="1" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Role</label>
+                <select name="role" class="form-select">
+                    <option value="Employee">Employee</option>
+                    <option value="HR">HR</option>
+                </select>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-dark">Add Employee</button>
+        <a href="{{ url_for('employees') }}" class="btn btn-outline-secondary ms-2">Cancel</a>
+    </form>
+</div>
+{% endblock %}

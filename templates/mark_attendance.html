@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Mark Attendance - PayTrack{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Mark Attendance</h2>
+</div>
+
+<div class="card p-4" style="max-width: 550px;">
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Employee</label>
+            <select name="emp_id" class="form-select" required>
+                <option value="">-- Select Employee --</option>
+                {% for e in employees %}
+                <option value="{{ e.emp_id }}">{{ e.name }} (ID: {{ e.emp_id }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Date</label>
+            <input type="date" name="att_date" class="form-control" required>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Check In</label>
+                <input type="time" name="check_in" class="form-control">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Check Out</label>
+                <input type="time" name="check_out" class="form-control">
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Status</label>
+            <select name="status" class="form-select" required>
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+                <option value="Half-Day">Half-Day</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-dark">Submit</button>
+        <a href="{{ url_for('attendance') }}" class="btn btn-outline-secondary ms-2">Back</a>
+    </form>
+</div>
+{% endblock %}

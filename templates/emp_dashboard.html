@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}My Dashboard - PayTrack{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Employee Dashboard</h2>
+    <p class="text-muted">Welcome, {{ session.get('name') }}</p>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h5>My Details</h5>
+            <table class="table table-borderless mt-3">
+                <tr><td><strong>Employee ID</strong></td><td>{{ emp.emp_id }}</td></tr>
+                <tr><td><strong>Name</strong></td><td>{{ emp.first_name }} {{ emp.last_name }}</td></tr>
+                <tr><td><strong>Email</strong></td><td>{{ emp.email }}</td></tr>
+                <tr><td><strong>Department</strong></td><td>{{ emp.dept_name }}</td></tr>
+                <tr><td><strong>Designation</strong></td><td>{{ emp.designation }}</td></tr>
+                <tr><td><strong>Joining Date</strong></td><td>{{ emp.join_date }}</td></tr>
+            </table>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <h3>{{ present }}</h3>
+            <p>Present Days (This Month)</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <h3>{{ pending }}</h3>
+            <p>Pending Leaves</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card p-3">
+            <h5>Quick Links</h5>
+            <div class="d-grid gap-2 mt-3">
+                <a href="{{ url_for('my_attendance') }}" class="btn btn-dark">View Attendance</a>
+                <a href="{{ url_for('my_salary') }}" class="btn btn-outline-dark">View Salary Slips</a>
+                <a href="{{ url_for('apply_leave') }}" class="btn btn-outline-dark">Apply for Leave</a>
+                <a href="{{ url_for('my_leaves') }}" class="btn btn-outline-dark">My Leave History</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

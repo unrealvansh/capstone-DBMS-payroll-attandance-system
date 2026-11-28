@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}Reports - PayTrack{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Monthly Reports</h2>
+</div>
+
+<div class="filter-form">
+    <form method="GET" class="row g-3 align-items-end">
+        <div class="col-auto">
+            <label class="form-label">Month</label>
+            <select name="month" class="form-select">
+                {% for m in range(1, 13) %}
+                <option value="{{ m }}" {{ 'selected' if m == month }}>
+                    {{ ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1] }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-auto">
+            <label class="form-label">Year</label>
+            <input type="number" name="year" class="form-control" value="{{ year }}" min="2020" max="2030">
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-dark">View Report</button>
+        </div>
+    </form>
+</div>
+
+<h4 class="mt-4">Attendance Summary</h4>
+<div class="table-responsive mb-5">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Emp ID</th>
+                <th>Name</th>
+                <th>Present</th>
+                <th>Absent</th>
+                <th>Half-Day</th>
+                <th>Late</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in summary %}
+            <tr>
+                <td>{{ s.emp_id }}</td>
+                <td>{{ s.emp_name }}</td>
+                <td><span class="badge badge-present">{{ s.present_days|int }}</span></td>
+                <td><span class="badge badge-absent">{{ s.absent_days|int }}</span></td>
+                <td><span class="badge badge-halfday">{{ s.halfday|int }}</span></td>
+                <td><span class="badge badge-late">{{ s.late_days|int }}</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<h4>Late Marks Report</h4>
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Employee</th>
+                <th>Check In</th>
+                <th>Late By</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in late_records %}
+            <tr>
+                <td>{{ r.att_date }}</td>
+                <td>{{ r.emp_name }}</td>
+                <td>{{ r.check_in }}</td>
+                <td><span class="badge badge-late">{{ r.late_by }}</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% if not late_records %}
+    <p class="text-center text-muted">No late marks found for this period.</p>
+    {% endif %}
+</div>
+{% endblock %}

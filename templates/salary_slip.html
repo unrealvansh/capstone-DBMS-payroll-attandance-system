@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Salary Slip - PayTrack{% endblock %}
+{% block content %}
+<div class="salary-slip">
+    <h3>SALARY SLIP</h3>
+    <p class="text-center text-muted">PayTrack - Payroll & Attendance System</p>
+
+    <table class="table table-borderless mb-4">
+        <tr>
+            <td><strong>Employee Name:</strong></td>
+            <td>{{ slip.emp_name }}</td>
+            <td><strong>Employee ID:</strong></td>
+            <td>{{ slip.eid }}</td>
+        </tr>
+        <tr>
+            <td><strong>Designation:</strong></td>
+            <td>{{ slip.designation }}</td>
+            <td><strong>Department:</strong></td>
+            <td>{{ slip.dept_name }}</td>
+        </tr>
+        <tr>
+            <td><strong>Pay Period:</strong></td>
+            <td>{{ ['January','February','March','April','May','June','July','August','September','October','November','December'][slip.pay_month-1] }} {{ slip.pay_year }}</td>
+            <td><strong>Generated On:</strong></td>
+            <td>{{ slip.generated_on.strftime('%Y-%m-%d') if slip.generated_on else '-' }}</td>
+        </tr>
+    </table>
+
+    <div class="row">
+        <div class="col-md-6">
+            <h6>Earnings</h6>
+            <table class="table">
+                <tr><td>Base Salary</td><td class="text-end">₹{{ "%.2f"|format(slip.base_salary) }}</td></tr>
+                <tr><td>HRA (20%)</td><td class="text-end">₹{{ "%.2f"|format(slip.hra) }}</td></tr>
+                <tr><td>DA (15%)</td><td class="text-end">₹{{ "%.2f"|format(slip.da) }}</td></tr>
+                <tr class="total-row">
+                    <td>Gross Salary</td>
+                    <td class="text-end">₹{{ "%.2f"|format(slip.base_salary + slip.hra + slip.da) }}</td>
+                </tr>
+            </table>
+        </div>
+        <div class="col-md-6">
+            <h6>Deductions</h6>
+            <table class="table">
+                <tr><td>PF (12%)</td><td class="text-end">₹{{ "%.2f"|format(slip.pf) }}</td></tr>
+                <tr><td>Income Tax</td><td class="text-end">₹{{ "%.2f"|format(slip.tax) }}</td></tr>
+                <tr class="total-row">
+                    <td>Total Deductions</td>
+                    <td class="text-end">₹{{ "%.2f"|format(slip.pf + slip.tax) }}</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="text-center mt-4 p-3" style="background:#f8f9fa; border-radius:8px;">
+        <h4>Net Salary: ₹{{ "%.2f"|format(slip.net_salary) }}</h4>
+    </div>
+</div>
+
+<div class="text-center mt-3">
+    <button onclick="window.print()" class="btn btn-outline-dark">Print Slip</button>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary ms-2">Back</a>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Leave Management - PayTrack{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Leave Requests</h2>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Employee</th>
+                <th>Type</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Applied On</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for l in leaves %}
+            <tr>
+                <td>{{ l.leave_id }}</td>
+                <td>{{ l.emp_name }}</td>
+                <td>{{ l.leave_type }}</td>
+                <td>{{ l.start_date }}</td>
+                <td>{{ l.end_date }}</td>
+                <td>{{ l.applied_on.strftime('%Y-%m-%d %H:%M') if l.applied_on else '-' }}</td>
+                <td>
+                    <span class="badge badge-{{ l.status|lower }}">{{ l.status }}</span>
+                </td>
+                <td>
+                    {% if l.status == 'Pending' %}
+                    <form method="POST" action="{{ url_for('approve_leave', leave_id=l.leave_id) }}" style="display:inline">
+                        <button class="btn btn-success btn-action">Approve</button>
+                    </form>
+                    <form method="POST" action="{{ url_for('reject_leave', leave_id=l.leave_id) }}" style="display:inline">
+                        <button class="btn btn-danger btn-action">Reject</button>
+                    </form>
+                    {% else %}
+                    -
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% if not leaves %}
+    <p class="text-center text-muted">No leave requests found.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,109 @@
+body {
+    background-color: #f5f6fa;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.login-container {
+    max-width: 420px;
+    margin: 100px auto;
+    padding: 40px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+}
+
+.login-container h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #2c3e50;
+}
+
+.navbar {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+.stat-card {
+    text-align: center;
+    padding: 25px;
+}
+
+.stat-card h3 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.stat-card p {
+    color: #7f8c8d;
+    font-size: 0.95rem;
+}
+
+.table th {
+    background-color: #34495e;
+    color: white;
+    font-weight: 500;
+}
+
+.badge-present { background-color: #27ae60; }
+.badge-absent { background-color: #e74c3c; }
+.badge-halfday { background-color: #f39c12; }
+.badge-late { background-color: #e67e22; }
+.badge-pending { background-color: #3498db; }
+.badge-approved { background-color: #27ae60; }
+.badge-rejected { background-color: #e74c3c; }
+
+.salary-slip {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 30px;
+    background: white;
+    border: 2px solid #34495e;
+    border-radius: 8px;
+}
+
+.salary-slip h3 {
+    text-align: center;
+    border-bottom: 2px solid #34495e;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.salary-slip table td {
+    padding: 8px 12px;
+}
+
+.salary-slip .total-row {
+    font-weight: bold;
+    font-size: 1.1rem;
+    border-top: 2px solid #34495e;
+}
+
+.page-header {
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #ecf0f1;
+}
+
+.btn-action {
+    padding: 4px 12px;
+    font-size: 0.85rem;
+}
+
+.filter-form {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
