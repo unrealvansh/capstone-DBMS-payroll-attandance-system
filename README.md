@@ -14,48 +14,9 @@ A full-lifecycle DBMS application for managing payroll and attendance of a mid-s
 
 ## ER Diagram
 
-```
-+----------------+       +------------------+       +----------------+
-|  departments   |       |    employees     |       |   attendance   |
-+----------------+       +------------------+       +----------------+
-| dept_id (PK)   |<------| emp_id (PK)      |------>| att_id (PK)    |
-| dept_name      |       | first_name       |       | emp_id (FK)    |
-| location       |       | last_name        |       | att_date       |
-+----------------+       | email            |       | check_in       |
-                          | phone            |       | check_out      |
-                          | dept_id (FK)     |       | status         |
-                          | designation      |       | is_late        |
-                          | join_date        |       +----------------+
-                          | base_salary      |
-                          | role             |       +----------------+
-                          | password         |       |     leaves     |
-                          +------------------+       +----------------+
-                                |                    | leave_id (PK)  |
-                                |                    | emp_id (FK)    |
-                                +------------------->| leave_type     |
-                                |                    | start_date     |
-                                |                    | end_date       |
-                                |                    | status         |
-                                |                    | applied_on     |
-                                |                    | approved_by(FK)|
-                                |                    +----------------+
-                                |
-                                |                    +----------------+
-                                |                    |     salary     |
-                                +------------------->+----------------+
-                                                     | salary_id (PK) |
-                                                     | emp_id (FK)    |
-                                                     | pay_month      |
-                                                     | pay_year       |
-                                                     | base_salary    |
-                                                     | hra            |
-                                                     | da             |
-                                                     | tax            |
-                                                     | pf             |
-                                                     | net_salary     |
-                                                     | generated_on   |
-                                                     +----------------+
-```
+![ER Diagram](docs/er_diagram.png)
+
+*Editable draw.io source:* [docs/er_diagram.drawio](docs/er_diagram.drawio)
 
 ### Relationships
 
